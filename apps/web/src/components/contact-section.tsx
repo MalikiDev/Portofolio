@@ -97,19 +97,19 @@ export default function ContactSection() {
 		{
 			icon: <Mail className="h-6 w-6" />,
 			label: 'Email',
-			value: 'john@example.com',
-			href: 'mailto:john@example.com'
+			value: 'satset443@gmail.com',
+			href: 'mailto:satset443@gmail.com'
 		},
 		{
 			icon: <Phone className="h-6 w-6" />,
 			label: 'Telepon',
-			value: '+62 812 3456 7890',
-			href: 'tel:+6281234567890'
+			value: '+62 838 4342 6015',
+			href: 'tel:+6283843426015'
 		},
 		{
 			icon: <MapPin className="h-6 w-6" />,
 			label: 'Lokasi',
-			value: 'Jakarta, Indonesia',
+			value: 'Lamongan, Indonesia',
 			href: '#'
 		}
 	];

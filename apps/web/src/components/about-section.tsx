@@ -19,7 +19,7 @@ const timelineData: TimelineItem[] = [
 	{
 		id: 1,
 		type: 'work',
-		title: 'Senior Frontend Developer',
+		title: 'Frontend Developer',
 		company: 'Tech Solutions Inc.',
 		location: 'Jakarta, Indonesia',
 		period: '2022 - Sekarang',
@@ -29,30 +29,30 @@ const timelineData: TimelineItem[] = [
 	{
 		id: 2,
 		type: 'work',
-		title: 'Frontend Developer',
+		title: 'Full-Stack Developer',
 		company: 'Digital Agency Pro',
-		location: 'Bandung, Indonesia',
-		period: '2020 - 2022',
-		description: 'Mengembangkan berbagai website dan aplikasi web untuk klien dari berbagai industri. Fokus pada responsive design dan user experience.',
-		skills: ['Vue.js', 'React', 'SASS', 'Webpack']
+		location: 'Lamongan, Indonesia',
+		period: '2024 - 2025',
+		description: 'Mengembangkan berbagai website dan aplikasi web untuk klien dari berbagai industri,desa,dan kebutuhan usaha lainnya. Fokus pada responsive design dan user experience.',
+		skills: ['Vue.js', 'React', 'Laravel', 'Next.js']
 	},
 	{
 		id: 3,
 		type: 'education',
 		title: 'S1 Teknik Informatika',
-		company: 'Universitas Indonesia',
-		location: 'Depok, Indonesia',
-		period: '2016 - 2020',
-		description: 'Lulus dengan IPK 3.8. Fokus pada pengembangan software dan algoritma. Aktif dalam organisasi mahasiswa dan berbagai kompetisi programming.',
-		skills: ['Java', 'Python', 'Data Structures', 'Algorithms']
+		company: 'Universitas Islam Lamongan',
+		location: 'Lamongan, Indonesia',
+		period: '2022 - 2025',
+		description: 'Lulus dengan IPK 3.8. Fokus pada pengembangan software dan algoritma. Aktif dalam organisasi mahasiswa dan berbagai study programming.',
+		skills: ['Php', 'Python', 'Data Structures', 'Algorithms']
 	},
 	{
 		id: 4,
 		type: 'achievement',
 		title: 'Best Developer Award',
-		company: 'Tech Conference 2023',
+		company: 'Tech Conference 2024',
 		location: 'Jakarta, Indonesia',
-		period: '2023',
+		period: '2024',
 		description: 'Menerima penghargaan sebagai developer terbaik dalam kategori Frontend Innovation untuk kontribusi dalam pengembangan component library yang digunakan oleh 50+ perusahaan.',
 		skills: ['Leadership', 'Innovation', 'Open Source']
 	}
@@ -61,17 +61,17 @@ const timelineData: TimelineItem[] = [
 const skills = [
 	{ name: 'React', level: 95 },
 	{ name: 'Next.js', level: 90 },
+	{ name: 'Laravel', level: 95 },
 	{ name: 'TypeScript', level: 88 },
 	{ name: 'Tailwind CSS', level: 92 },
 	{ name: 'Node.js', level: 85 },
-	{ name: 'GraphQL', level: 80 },
 	{ name: 'Python', level: 75 },
-	{ name: 'Docker', level: 70 }
 ];
 
 export default function AboutSection() {
 	const [visibleItems, setVisibleItems] = useState<number[]>([]);
 	const [activeSkills, setActiveSkills] = useState<boolean[]>(new Array(skills.length).fill(false));
+	const [imageLoaded, setImageLoaded] = useState(false);
 	const timelineRef = useRef<HTMLDivElement>(null);
 	const skillsRef = useRef<HTMLDivElement>(null);
 
@@ -249,8 +249,53 @@ export default function AboutSection() {
 							))}
 						</div>
 
-						{/* Personal Info */}
+						{/* Photo Card */}
 						<div className="mt-12">
+							<Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+								<CardContent className="p-0">
+									<div className="relative">
+										{/* Background gradient overlay */}
+										<div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-purple-600/10 z-10"></div>
+										
+										{/* Photo container */}
+										<div className="relative h-80 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700">
+											{!imageLoaded && (
+												<div className="absolute inset-0 flex items-center justify-center bg-gray-200 dark:bg-gray-700">
+													<div className="animate-pulse bg-gray-300 dark:bg-gray-600 w-full h-full flex items-center justify-center">
+														<span className="text-gray-500 dark:text-gray-400">Loading...</span>
+													</div>
+												</div>
+											)}
+											<img 
+												src="/guwe2.jpeg" 
+												alt="Foto Profil Profesional" 
+												className={`w-full h-full object-cover transition-all duration-700 hover:scale-105 ${
+													imageLoaded ? 'opacity-100' : 'opacity-0'
+												}`}
+												onLoad={() => {
+													console.log('Image loaded successfully');
+													setImageLoaded(true);
+												}}
+												onError={(e) => {
+													console.error('Failed to load image:', e);
+													// Fallback: show placeholder or default image
+													setImageLoaded(true); // Show container even if image fails
+												}}
+											/>
+										</div>
+										
+										{/* Photo caption */}
+										<div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 z-20">
+											<h4 className="text-white font-semibold text-lg mb-1">Maliki Developer</h4>
+											<p className="text-gray-200 text-sm">Full Stack Developer & UI/UX Enthusiast</p>
+										</div>
+									</div>
+								</CardContent>
+							</Card>
+						</div>
+
+						{/* Personal Info */}
+						<div className="mt-8">
 							<Card>
 								<CardContent className="p-6">
 									<h4 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
